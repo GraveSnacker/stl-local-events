@@ -2,7 +2,7 @@
 {% block title %}{% if mode == "manage" %}Manage your areas · STL Local Events{% else %}STL Local Events{% endif %}{% endblock %}
 {% block content %}
 <section class="hero wrap">
-  <p class="eyebrow">Missouri and Illinois · St. Louis metro counties</p>
+  <p class="eyebrow">Missouri and Illinois · all 15 St. Louis metro MSA counties</p>
   {% if mode == "manage" %}
     <h1>Manage your areas</h1>
     <p class="lede">Update the counties, school districts, city councils, and civic listings on your calendar and weekly digest. No account password is required — this page is unique to your subscription.</p>
@@ -21,7 +21,7 @@
       <legend>Municipality or ZIP quick-picker</legend>
       <p class="hint">Search a city, neighborhood, or ZIP to fill in the likely county, school district, and city council. You can still change any box afterward.</p>
       <label class="sr-only" for="place-search">Search municipality or ZIP</label>
-      <input id="place-search" type="search" inputmode="search" autocomplete="postal-code" placeholder="Try Kirkwood, Arnold, 62298, or Edwardsville">
+      <input id="place-search" type="search" inputmode="search" autocomplete="postal-code" placeholder="Try Kirkwood, Washington MO, 62231, or Carlyle">
       <ul id="place-results" class="place-results" hidden></ul>
       <p id="place-note" class="hint" hidden></p>
     </fieldset>
