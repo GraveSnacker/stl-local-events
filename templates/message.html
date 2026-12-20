@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · STL Local Events{% endblock %}
+{% block content %}
+<section class="hero wrap narrow">
+  <h1>{{ title }}</h1>
+  <p class="lede">{{ message }}</p>
+  <p><a class="btn primary" href="{{ url_for('home') }}">Back to STL Local Events</a></p>
+</section>
+{% endblock %}

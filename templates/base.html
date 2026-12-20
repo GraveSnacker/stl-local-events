@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A neutral directory of St. Louis-area school board meetings, county council meetings, and community civic events, with personalized calendar feeds.">
+  <title>{% block title %}STL Local Events{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark" aria-hidden="true">STL</span>
+        <span>
+          <strong>STL Local Events</strong>
+          <em>Civic meetings and community calendars</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="{{ url_for('home') }}">Personalize</a>
+        <a href="{{ url_for('feeds_page') }}">Browse feeds</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>STL Local Events is a neutral public directory. Meeting details come from official calendars and organization pages. All times are shown in Central Time.</p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

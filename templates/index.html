@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "manage" %}Manage your areas · STL Local Events{% else %}STL Local Events{% endif %}{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <p class="eyebrow">Missouri and Illinois · St. Louis metro counties</p>
+  {% if mode == "manage" %}
+    <h1>Manage your areas</h1>
+    <p class="lede">Update the counties, school districts, city councils, and civic listings on your calendar and weekly digest. No account password is required — this page is unique to your subscription.</p>
+    {% if subscriber and not subscriber.active %}
+      <p class="notice">This email is currently unsubscribed. Saving your areas will turn the weekly digest back on.</p>
+    {% endif %}
+  {% else %}
+    <h1>Find the public meetings that affect your neighborhood.</h1>
+    <p class="lede">Pick your county, school district, and city council, preview upcoming meetings, and subscribe to a calendar that stays current. Email digests are optional.</p>
+  {% endif %}
+</section>
+
+<section class="wrap layout">
+  <form id="prefs-form" class="panel" novalidate>
+    <fieldset>
+      <legend>Municipality or ZIP quick-picker</legend>
+      <p class="hint">Search a city, neighborhood, or ZIP to fill in the likely county, school district, and city council. You can still change any box afterward.</p>
+      <label class="sr-only" for="place-search">Search municipality or ZIP</label>
+      <input id="place-search" type="search" inputmode="search" autocomplete="postal-code" placeholder="Try Kirkwood, Arnold, 62298, or Edwardsville">
+      <ul id="place-results" class="place-results" hidden></ul>
+      <p id="place-note" class="hint" hidden></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>County</legend>
+      {% for group in county_groups %}
+        <p class="group-label">{{ group.state }}</p>
+        <div class="choice-grid">
+          {% for county in group.counties %}
+            <label class="choice">
+              <input type="checkbox" name="county" value="{{ county.slug }}" {% if subscriber and county.slug in subscriber.counties %}checked{% endif %}>
+              <span>{{ county.name }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>School district</legend>
+      <p class="hint">Select every district whose board meetings you want to follow. Districts with no posted dates stay available for future updates.</p>
+      <label class="sr-only" for="district-filter">Filter school districts</label>
+      <input id="district-filter" class="list-filter" type="search" placeholder="Filter districts, such as Fox or Waterloo">
+      <div id="district-groups" class="group-stack">
+        {% for group in district_groups %}
+          <details class="area-group" {% if group.county in ["st-louis-county", "st-charles-county", "jefferson-county"] %}open{% endif %} data-group>
+            <summary>{{ group.county_name }}</summary>
+            <div class="choice-grid districts">
+              {% for district in group.districts %}
+                {% set count = district_counts.get(district.slug, 0) %}
+                <label class="choice{% if count == 0 %} empty-choice{% endif %}" data-filter-text="{{ district.name }} {{ group.county_name }}">
+                  <input type="checkbox" name="sd" value="{{ district.slug }}" {% if subscriber and district.slug in subscriber.school_districts %}checked{% endif %}>
+                  <span>
+                    {{ district.name }}
+                    {% if count == 0 %}<small>No upcoming meetings posted yet</small>{% endif %}
+                  </span>
+                </label>
+              {% endfor %}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+      <label class="choice ssd">
+        <input type="checkbox" name="ssd" id="ssd" value="1" {% if subscriber and subscriber.include_ssd %}checked{% endif %}>
+        <span>Include {{ ssd_name }}</span>
+      </label>
+      <p class="hint">SSD is checked automatically when St. Louis County is selected. Uncheck it if you do not want those meetings.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Municipality / city council</legend>
+      <p class="hint">Add council meetings for the cities and villages you follow.</p>
+      <label class="sr-only" for="muni-filter">Filter municipalities</label>
+      <input id="muni-filter" class="list-filter" type="search" placeholder="Filter cities, such as Festus or Belleville">
+      <div id="muni-groups" class="group-stack">
+        {% for group in municipality_groups %}
+          <details class="area-group" data-group>
+            <summary>{{ group.county_name }}</summary>
+            <div class="choice-grid">
+              {% for muni in group.municipalities %}
+                {% set count = municipality_counts.get(muni.slug, 0) %}
+                <label class="choice{% if count == 0 %} empty-choice{% endif %}" data-filter-text="{{ muni.name }} {{ group.county_name }}">
+                  <input type="checkbox" name="muni" value="{{ muni.slug }}" {% if subscriber and muni.slug in subscriber.municipalities %}checked{% endif %}>
+                  <span>
+                    {{ muni.name }}
+                    {% if count == 0 %}<small>No upcoming meetings posted yet</small>{% endif %}
+                  </span>
+                </label>
+              {% endfor %}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Community listings</legend>
+      <label class="choice">
+        <input type="checkbox" name="metro" id="metro" value="1" {% if (subscriber and subscriber.include_metro) or not subscriber %}checked{% endif %}>
+        <span>Include metro-wide community and civic events</span>
+      </label>
+    </fieldset>
+
+    {% if mode == "manage" %}
+      <fieldset>
+        <legend>Digest details</legend>
+        <p class="hint">Signed up as <strong>{{ subscriber.email }}</strong></p>
+        <label for="first-name">First name (optional)</label>
+        <input id="first-name" name="first_name" type="text" maxlength="80" value="{{ subscriber.first_name }}">
+        <button class="btn primary" type="submit" id="save-areas">Save areas</button>
+        <p class="hint"><a href="{{ url_for('unsubscribe_page', token=subscriber.token) }}">Unsubscribe from weekly digests</a></p>
+      </fieldset>
+    {% else %}
+      <fieldset>
+        <legend>Optional weekly email digest</legend>
+        <p class="hint">No phone number is collected. You can use the calendar without entering an email.</p>
+        <label for="first-name">First name (optional)</label>
+        <input id="first-name" name="first_name" type="text" maxlength="80" autocomplete="given-name">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email">
+        <button class="btn primary" type="submit" id="subscribe-btn">Save digest preferences</button>
+      </fieldset>
+    {% endif %}
+    <p id="form-status" class="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <aside class="panel preview-panel" aria-labelledby="preview-heading">
+    <h2 id="preview-heading">Your upcoming events</h2>
+    <p id="preview-summary" class="hint">Choose at least one area, or keep metro-wide events selected, to preview meetings.</p>
+    <div id="calendar-box" class="calendar-box" hidden>
+      <h3>Personalized calendar feed</h3>
+      <p class="hint">Add this subscription to your calendar app. The feed updates when listings change.</p>
+      <label class="sr-only" for="cal-url">Calendar URL</label>
+      <input id="cal-url" type="text" readonly>
+      <div class="btn-row">
+        <a class="btn" id="apple-btn" href="#">Apple Calendar</a>
+        <a class="btn" id="google-btn" href="#" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="btn" id="outlook-btn" href="#" target="_blank" rel="noopener">Outlook</a>
+        <button class="btn" type="button" id="copy-btn">Copy Link</button>
+      </div>
+    </div>
+    <ol id="event-list" class="event-list"></ol>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.STL_BOOTSTRAP = {{ {
+    "mode": mode,
+    "token": subscriber.token if subscriber else none,
+    "selection": {
+      "counties": subscriber.counties if subscriber else [],
+      "school_districts": subscriber.school_districts if subscriber else [],
+      "municipalities": subscriber.municipalities if subscriber else [],
+      "include_ssd": subscriber.include_ssd if subscriber else false,
+      "include_metro": subscriber.include_metro if subscriber else true
+    }
+  }|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
