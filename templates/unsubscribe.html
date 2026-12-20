@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Unsubscribe · STL Local Events{% endblock %}
+{% block content %}
+<section class="hero wrap narrow">
+  <h1>{% if done %}You are unsubscribed{% else %}Unsubscribe from weekly digests{% endif %}</h1>
+  {% if done %}
+    <p class="lede">{{ subscriber.email }} will no longer receive weekly STL Local Events digests. You can still browse public listings, or save your areas again later from a manage link if you resubscribe.</p>
+    <p><a class="btn primary" href="{{ url_for('home') }}">Back to STL Local Events</a></p>
+  {% else %}
+    <p class="lede">This will stop weekly email digests for <strong>{{ subscriber.email }}</strong>. Your personalized calendar link will also stop updating.</p>
+    <form method="post">
+      <button class="btn primary" type="submit">Unsubscribe</button>
+      <a class="btn" href="{{ url_for('manage', token=subscriber.token) }}">Keep subscription</a>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

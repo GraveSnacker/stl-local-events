@@ -1,0 +1,754 @@
+[
+ {
+  "entity": "Jefferson County Council",
+  "county": "Jefferson County, MO",
+  "category": "county_board",
+  "official_url": "https://www.jeffcomo.gov/calendar.aspx",
+  "status": "verified",
+  "note": "CivicPlus calendar; 2nd/4th Mondays 6:30 PM; Dec 21 + Jan-Apr posted"
+ },
+ {
+  "entity": "City of Arnold",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "https://www.arnoldmo.org/events/",
+  "status": "verified",
+  "note": "Calendar posts only through Dec 17; Jan-Apr entered from the city's stated standing schedule (council 1st/3rd Thu 7 PM; work session 2nd Thu 7 PM), flagged 'confirm' in description (schedule-derived)"
+ },
+ {
+  "entity": "City of Festus",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "https://festusmo.gov/calendar.aspx?view=list&CID=14",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "City of Byrnes Mill",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "https://www.byrnesmill.org/calendar.aspx",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "City of Pevely",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "https://www.cityofpevelymo.gov/meetings",
+  "status": "verified",
+  "note": "Only Dec 21 posted on Munibit upcoming-meetings page"
+ },
+ {
+  "entity": "City of Crystal City",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published 2027 meeting schedule found (site unresolved/404, JS-only, or no calendar)"
+ },
+ {
+  "entity": "City of De Soto",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published 2027 meeting schedule found (site unresolved/404, JS-only, or no calendar)"
+ },
+ {
+  "entity": "City of Hillsboro",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published 2027 meeting schedule found (site unresolved/404, JS-only, or no calendar)"
+ },
+ {
+  "entity": "City of Herculaneum",
+  "county": "Jefferson County, MO",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published 2027 meeting schedule found (site unresolved/404, JS-only, or no calendar)"
+ },
+ {
+  "entity": "Festus R-VI",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "https://www.festus.k12.mo.us/141603_2",
+  "status": "verified",
+  "note": "Official 2026-27 schedule: 3rd Thursday 7 PM"
+ },
+ {
+  "entity": "Fox C-6",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=245",
+  "status": "no_upcoming_posted",
+  "note": "Simbli lists nothing after Dec 15, 2026"
+ },
+ {
+  "entity": "Northwest R-I",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "https://go.boarddocs.com/mo/nwr1/Board.nsf/Public",
+  "status": "no_upcoming_posted",
+  "note": "BoardDocs lists nothing after June 2026"
+ },
+ {
+  "entity": "Dunklin R-V",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "https://www.dunklin.k12.mo.us/board-of-education",
+  "status": "no_upcoming_posted",
+  "note": "Site only says board 'usually' meets 3rd Tuesday 7 PM; no dates posted, so not added"
+ },
+ {
+  "entity": "Hillsboro R-III",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published Jan-Apr 2027 meeting dates found/readable"
+ },
+ {
+  "entity": "Windsor C-1",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published Jan-Apr 2027 meeting dates found/readable"
+ },
+ {
+  "entity": "De Soto 73",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published Jan-Apr 2027 meeting dates found/readable"
+ },
+ {
+  "entity": "Grandview R-II",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published Jan-Apr 2027 meeting dates found/readable"
+ },
+ {
+  "entity": "Jefferson County R-VII",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published Jan-Apr 2027 meeting dates found/readable"
+ },
+ {
+  "entity": "Crystal City 47",
+  "county": "Jefferson County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published Jan-Apr 2027 meeting dates found/readable"
+ },
+ {
+  "entity": "Jefferson County Republican Club (MO)",
+  "county": "Jefferson County, MO",
+  "category": "conservative_org",
+  "official_url": "https://www.jeffcogopclub.com",
+  "status": "verified",
+  "note": "3 listed events + standing 3rd-Monday schedule (derived)"
+ },
+ {
+  "entity": "Jefferson County Republican Central Committee (MO)",
+  "county": "Jefferson County, MO",
+  "category": "conservative_org",
+  "official_url": "https://www.jeffcogopclub.com/central-committee",
+  "status": "verified",
+  "note": "Standing 4th-Tuesday 7 PM schedule (derived); no individual dates posted"
+ },
+ {
+  "entity": "Jefferson County Pachyderm Club",
+  "county": "Jefferson County, MO",
+  "category": "conservative_org",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No MO Jefferson County Pachyderm Club web presence found. NOTE: jeffcorepublicans.com is Jefferson County, COLORADO - excluded"
+ },
+ {
+  "entity": "Madison County Board",
+  "county": "Madison County, IL",
+  "category": "county_board",
+  "official_url": "https://www.madisoncountyil.gov/calendar.php",
+  "status": "verified",
+  "note": "3rd Wed 5 PM: Jan 20, Feb 17, Mar 17, Apr 21"
+ },
+ {
+  "entity": "City of Edwardsville",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "https://www.cityofedwardsville.com/calendar.aspx",
+  "status": "verified",
+  "note": "Mar 16 & Apr 20 not yet posted"
+ },
+ {
+  "entity": "Village of Glen Carbon",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "https://www.glencarbonil.gov/calendar.aspx",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "City of Troy",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "https://www.troyil.us/226/Meeting-Schedule",
+  "status": "verified",
+  "note": "Dec 21 posted on calendar; 2027 dates derived from standing rule (1st/3rd Mon 6:30 PM; only 2026 schedule published)"
+ },
+ {
+  "entity": "City of Highland",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "https://www.highlandil.gov/government/meetings_and_agendas/index.php",
+  "status": "verified",
+  "note": "Standing 1st/3rd Mon 6:30 PM rule only (derived)"
+ },
+ {
+  "entity": "City of Granite City",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "https://www.granitecity.illinois.gov/calendar.php",
+  "status": "no_upcoming_posted",
+  "note": "Calendar shows only Dec 1 council meeting"
+ },
+ {
+  "entity": "City of Collinsville",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "https://www.collinsvilleil.org/calendar",
+  "status": "no_upcoming_posted",
+  "note": "Calendar page had no readable upcoming meeting dates"
+ },
+ {
+  "entity": "City of Alton",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "Site blocked automated access (403) or no published 2027 schedule found"
+ },
+ {
+  "entity": "Village of Maryville",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "Site blocked automated access (403) or no published 2027 schedule found"
+ },
+ {
+  "entity": "City of Wood River",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "Site blocked automated access (403) or no published 2027 schedule found"
+ },
+ {
+  "entity": "Village of Bethalto",
+  "county": "Madison County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "Site blocked automated access (403) or no published 2027 schedule found"
+ },
+ {
+  "entity": "Triad CUSD 2",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "https://www.timestribunenews.com/2026/05/06/triad-school-district-approves-2026-2027-board-of-education-meeting-dates/",
+  "status": "verified",
+  "note": "Official notice of approved 2026-27 dates as published by the Troy Times Tribune"
+ },
+ {
+  "entity": "Collinsville CUSD 10",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "https://meetings.boardbook.org/public/Organization/1231",
+  "status": "verified",
+  "note": "Only Dec 21 posted; no 2027 dates yet"
+ },
+ {
+  "entity": "Bethalto CUSD 8",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "https://meetings.boardbook.org/public/Organization/1329",
+  "status": "no_upcoming_posted",
+  "note": ""
+ },
+ {
+  "entity": "Edwardsville CUSD 7",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "2027 schedule is in a PDF/portal not readable or not found; not added"
+ },
+ {
+  "entity": "Granite City CUSD 9",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "2027 schedule is in a PDF/portal not readable or not found; not added"
+ },
+ {
+  "entity": "Alton CUSD 11",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "2027 schedule is in a PDF/portal not readable or not found; not added"
+ },
+ {
+  "entity": "Roxana CUSD 1",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "2027 schedule is in a PDF/portal not readable or not found; not added"
+ },
+ {
+  "entity": "Highland CUSD 5",
+  "county": "Madison County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "2027 schedule is in a PDF/portal not readable or not found; not added"
+ },
+ {
+  "entity": "Madison County Republican Central Committee",
+  "county": "Madison County, IL",
+  "category": "conservative_org",
+  "official_url": "https://www.madisoncountyrepublicans.com/event-list",
+  "status": "verified",
+  "note": "Trivia Night Jan 16; Lincoln Day Dinner Feb 12 (no time published -> all-day)"
+ },
+ {
+  "entity": "St. Clair County Board",
+  "county": "St. Clair County, IL",
+  "category": "county_board",
+  "official_url": "https://www.co.st-clair.il.us/meetings-agendas?subDirectory=DocDirwebdocuments%5Cmeetings%5C2027%20Annual%20Meeting%20Schedules",
+  "status": "verified",
+  "note": "Official 2027 schedule (image PDF), 7:30 PM"
+ },
+ {
+  "entity": "City of Belleville",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "https://www.belleville.net/calendar.aspx",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "City of O'Fallon, IL",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "https://www.ofallon.org/calendar.aspx",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "City of Mascoutah",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "https://www.mascoutah.org/node/71/events/upcoming",
+  "status": "verified",
+  "note": "Dec 21 only; no time published (all-day)"
+ },
+ {
+  "entity": "City of Lebanon, IL",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "https://www.lebanonil.org/meetings",
+  "status": "verified",
+  "note": "Dec 21 & Dec 28 only"
+ },
+ {
+  "entity": "City of Fairview Heights",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "https://cofh.org/calendar.aspx",
+  "status": "no_upcoming_posted",
+  "note": "Calendar returned no council entries"
+ },
+ {
+  "entity": "Village of Swansea",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "https://www.swanseail.org/calendar.aspx",
+  "status": "no_upcoming_posted",
+  "note": "Calendar returned no board entries"
+ },
+ {
+  "entity": "Village of Shiloh",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "https://shilohil.org/agendas/",
+  "status": "blocked/unavailable",
+  "note": "Captcha-protected"
+ },
+ {
+  "entity": "Village of Freeburg",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published 2027 schedule found"
+ },
+ {
+  "entity": "Village of Millstadt",
+  "county": "St. Clair County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published 2027 schedule found"
+ },
+ {
+  "entity": "O'Fallon Township HSD 203",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "https://resources.finalsite.net/images/v1771615656/othsk12ilus/pit90iqlhyi1rbjwv1hd/BoardMeetingDatesFY27.pdf",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "Belleville Township HSD 201",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "https://bths201.org/board-of-education-meetings/",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "Freeburg CHSD 77",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "https://www.fchs77.org/district/board-of-education",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "O'Fallon CCSD 90",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Belleville SD 118",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Mascoutah CUSD 19",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Freeburg CCSD 70",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Shiloh Village SD 85",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Millstadt CCSD 160",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Central SD 104",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Wolf Branch SD 113",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Lebanon CUSD 9",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "Dupo CUSD 196",
+  "county": "St. Clair County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published Jan-Apr 2027 dates found (BoardBook portals for Millstadt/Central/Dupo show none)"
+ },
+ {
+  "entity": "St. Clair County Republican Central Committee",
+  "county": "St. Clair County, IL",
+  "category": "conservative_org",
+  "official_url": "https://stclaircountyrepublicans.com/events/",
+  "status": "no_upcoming_posted",
+  "note": "Events page: 'no upcoming events'; 2027 Lincoln Day Gala not yet posted on RCCA"
+ },
+ {
+  "entity": "Monroe County Board of Commissioners",
+  "county": "Monroe County, IL",
+  "category": "county_board",
+  "official_url": "https://monroecountyil.gov/departments/board-of-commissioners/",
+  "status": "verified",
+  "note": "Dec 21 agenda posted; 1st/3rd Mon 8:15 AM standing rule (derived) with holiday->Tuesday rule"
+ },
+ {
+  "entity": "City of Waterloo, IL",
+  "county": "Monroe County, IL",
+  "category": "city_council",
+  "official_url": "https://www.waterloo.il.us/city-government/meetings/city-council/",
+  "status": "verified",
+  "note": "Official 2027 schedule"
+ },
+ {
+  "entity": "City of Columbia, IL",
+  "county": "Monroe County, IL",
+  "category": "city_council",
+  "official_url": "https://www.columbiaillinois.com/calendar.aspx",
+  "status": "verified",
+  "note": ""
+ },
+ {
+  "entity": "Village of Valmeyer",
+  "county": "Monroe County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No published schedule found"
+ },
+ {
+  "entity": "Waterloo CUSD 5",
+  "county": "Monroe County, IL",
+  "category": "school_district",
+  "official_url": "https://meetings.boardbook.org/public/Organization/1868",
+  "status": "verified",
+  "note": "Only Jan 13 posted"
+ },
+ {
+  "entity": "Columbia CUSD 4",
+  "county": "Monroe County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No schedule found (cusd4.org is a different Illinois district - excluded)"
+ },
+ {
+  "entity": "Valmeyer CUSD 3",
+  "county": "Monroe County, IL",
+  "category": "school_district",
+  "official_url": "https://www.valmeyerk12.org/en-US/board-calendar-4c0a6b65",
+  "status": "no_upcoming_posted",
+  "note": "Only Dec 2026 posted"
+ },
+ {
+  "entity": "Monroe County Republican Central Committee",
+  "county": "Monroe County, IL",
+  "category": "conservative_org",
+  "official_url": "https://www.mcilgop.com/events",
+  "status": "verified",
+  "note": "Century Club dinner Apr 29"
+ },
+ {
+  "entity": "Jersey County Board",
+  "county": "Jersey County, IL",
+  "category": "county_board",
+  "official_url": "https://jerseycountyclerk-il.gov/county-board/",
+  "status": "verified",
+  "note": "Only 2026 schedule published; Jan-Mar 2027 derived from 2nd-Tuesday 7 PM rule; April omitted (April meets Wed per 2026 pattern, unconfirmed)"
+ },
+ {
+  "entity": "City of Jerseyville",
+  "county": "Jersey County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable schedule found"
+ },
+ {
+  "entity": "Village of Grafton",
+  "county": "Jersey County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable schedule found"
+ },
+ {
+  "entity": "Jersey CUSD 100",
+  "county": "Jersey County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No schedule found"
+ },
+ {
+  "entity": "Jersey County Republican Central Committee",
+  "county": "Jersey County, IL",
+  "category": "conservative_org",
+  "official_url": "https://jerseyilgop.com/",
+  "status": "verified",
+  "note": "Dec 21 confirmed; 3rd-Monday 7 PM schedule (derived)"
+ },
+ {
+  "entity": "Macoupin County Board",
+  "county": "Macoupin County, IL",
+  "category": "county_board",
+  "official_url": "https://macoupincountyil.community.diligentoneplatform.com/",
+  "status": "verified",
+  "note": "Jan 12, Feb 9, Mar 9, Apr 12 at 6 PM"
+ },
+ {
+  "entity": "City/Village of Carlinville",
+  "county": "Macoupin County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "City/Village of Staunton",
+  "county": "Macoupin County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "City/Village of Gillespie",
+  "county": "Macoupin County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "City/Village of Brighton",
+  "county": "Macoupin County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "City/Village of Bunker Hill",
+  "county": "Macoupin County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "City/Village of Mt. Olive",
+  "county": "Macoupin County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "Carlinville CUSD 1",
+  "county": "Macoupin County, IL",
+  "category": "school_district",
+  "official_url": "https://cusd1.com/Board-of-Education",
+  "status": "verified",
+  "note": "Jan 11, Feb 15, Mar 15, Apr 12"
+ },
+ {
+  "entity": "Staunton CUSD 6",
+  "county": "Macoupin County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "Gillespie CUSD 7",
+  "county": "Macoupin County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "Southwestern CUSD 9",
+  "county": "Macoupin County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "Bunker Hill CUSD 8",
+  "county": "Macoupin County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "Mt. Olive CUSD 5",
+  "county": "Macoupin County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "North Mac CUSD 34",
+  "county": "Macoupin County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable published schedule found"
+ },
+ {
+  "entity": "Macoupin County Republican Central Committee",
+  "county": "Macoupin County, IL",
+  "category": "conservative_org",
+  "official_url": "https://www.facebook.com/p/Macoupin-County-Republicans-100080990947445/",
+  "status": "blocked/unavailable",
+  "note": "Facebook-only presence; login wall"
+ }
+]

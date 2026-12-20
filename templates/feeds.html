@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Browse area feeds · STL Local Events{% endblock %}
+{% block content %}
+<section class="hero wrap">
+  <p class="eyebrow">Direct calendar subscriptions</p>
+  <h1>Browse area feeds</h1>
+  <p class="lede">Each feed is a public iCalendar file. Use the same link in Apple Calendar, Google Calendar, or Outlook. Times are published in Central Time. Empty feeds stay available so later weekly updates can fill them in.</p>
+  <label class="sr-only" for="feed-filter">Filter feeds</label>
+  <input id="feed-filter" class="list-filter" type="search" placeholder="Filter feeds, such as Jefferson, Carlinville, or Arnold">
+</section>
+<section class="wrap">
+  {% set current_group = namespace(name="") %}
+  <ul class="feed-list">
+    {% for feed in feeds %}
+      {% if feed.group != current_group.name %}
+        {% set current_group.name = feed.group %}
+        <li class="feed-group-heading" data-feed-group>{{ feed.group }}</li>
+      {% endif %}
+      <li class="panel feed-card{% if feed.empty %} empty-feed{% endif %}" data-filter-text="{{ feed.name }} {{ feed.group }} {{ feed.description }} {{ feed.search or '' }}">
+        <h2>{{ feed.name }}</h2>
+        <p class="hint">{{ feed.description }}</p>
+        <label class="sr-only" for="feed-{{ loop.index }}">Calendar URL for {{ feed.name }}</label>
+        <input id="feed-{{ loop.index }}" type="text" readonly value="{{ feed.links.https }}">
+        <div class="btn-row">
+          <a class="btn" href="{{ feed.links.webcal }}">Apple Calendar</a>
+          <a class="btn" href="{{ feed.links.google }}" target="_blank" rel="noopener">Google Calendar</a>
+          <a class="btn" href="{{ feed.links.outlook }}" target="_blank" rel="noopener">Outlook</a>
+          <button class="btn copy-feed" type="button" data-url="{{ feed.links.https }}">Copy Link</button>
+          <a class="btn" href="{{ feed.path }}">Open .ics</a>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll(".copy-feed").forEach((button) => {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.url);
+        button.textContent = "Copied";
+        setTimeout(() => { button.textContent = "Copy Link"; }, 1500);
+      } catch (err) {
+        button.textContent = "Copy failed";
+      }
+    });
+  });
+  const feedFilter = document.getElementById("feed-filter");
+  feedFilter?.addEventListener("input", () => {
+    const q = feedFilter.value.trim().toLowerCase();
+    document.querySelectorAll(".feed-card").forEach((card) => {
+      const hay = (card.dataset.filterText || "").toLowerCase();
+      card.hidden = Boolean(q) && !hay.includes(q);
+    });
+    document.querySelectorAll("[data-feed-group]").forEach((heading) => {
+      let node = heading.nextElementSibling;
+      let visible = false;
+      while (node && !node.hasAttribute("data-feed-group")) {
+        if (!node.hidden) visible = true;
+        node = node.nextElementSibling;
+      }
+      heading.hidden = Boolean(q) && !visible;
+    });
+  });
+</script>
+{% endblock %}
