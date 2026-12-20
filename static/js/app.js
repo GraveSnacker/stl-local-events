@@ -136,6 +136,18 @@
     }
   }
 
+  function queryMatches(hay, query) {
+    if (!query) return true;
+    let start = 0;
+    while (true) {
+      const idx = hay.indexOf(query, start);
+      if (idx < 0) return false;
+      const after = idx + query.length;
+      if (!(/\d$/.test(query) && after < hay.length && /\d/.test(hay[after]))) return true;
+      start = idx + 1;
+    }
+  }
+
   function bindListFilter(inputId, rootId) {
     const input = document.getElementById(inputId);
     const root = document.getElementById(rootId);
@@ -145,7 +157,7 @@
       root.querySelectorAll("[data-group]").forEach((group) => {
         let any = false;
         group.querySelectorAll("[data-filter-text]").forEach((choice) => {
-          const match = !q || (choice.dataset.filterText || "").toLowerCase().includes(q);
+          const match = queryMatches((choice.dataset.filterText || "").toLowerCase(), q);
           choice.hidden = !match;
           if (match) any = true;
         });

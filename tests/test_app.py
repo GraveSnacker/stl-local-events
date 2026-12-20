@@ -14,6 +14,7 @@ from stl_events.catalog import (
     MUNICIPALITY_ORGS,
     ORG_INDEX,
     SCHOOL_DISTRICTS,
+    STL_CITY_WARDS,
     load_sources,
 )
 from stl_events.ics import event_uid, render_calendar
@@ -23,8 +24,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SEED = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
 SOURCES = json.loads((ROOT / "data" / "new_counties_sources.json").read_text(encoding="utf-8"))
 OUTLYING_SOURCES = json.loads((ROOT / "data" / "outlying_counties_sources.json").read_text(encoding="utf-8"))
+CITY_WARD_SOURCES = json.loads((ROOT / "data" / "stl_city_wards_sources.json").read_text(encoding="utf-8"))
 ADMIN_KEY = "test-admin-key"
-EVENT_COUNT = 451
+EVENT_COUNT = 467
 
 
 @pytest.fixture()
@@ -101,7 +103,7 @@ def test_outlying_counties_and_catalog_coverage(client):
         assert name in home.data
     assert len(COUNTIES) == 15
     assert len(OUTLYING_SOURCES) == 77
-    assert len(load_sources()) == len(SOURCES) + 77
+    assert len(load_sources()) == len(SOURCES) + 77 + 15
     source_districts = [item["entity"] for item in OUTLYING_SOURCES if item["category"] == "school_district"]
     source_munis = [item["entity"] for item in OUTLYING_SOURCES if item["category"] == "city_council"]
     source_counties = [item["entity"] for item in OUTLYING_SOURCES if item["category"] == "county_board"]
@@ -133,6 +135,71 @@ def test_outlying_counties_and_catalog_coverage(client):
     assert b"/feeds/sd/meramec-valley-r-iii.ics" in feeds.data
     assert b"/feeds/muni/washington-mo.ics" in feeds.data
     assert b"/feeds/muni/troy-mo.ics" in feeds.data
+
+
+def test_stl_city_board_and_wards(client):
+    home = client.get("/")
+    assert home.status_code == 200
+    assert b"St. Louis City Ward 1" in home.data
+    assert b"St. Louis City Ward 14" in home.data
+    assert b"No upcoming meetings posted yet" in home.data
+
+    assert len(CITY_WARD_SOURCES) == 15
+    assert CITY_WARD_SOURCES[0]["entity"] == "St. Louis City Board of Aldermen"
+    assert [item["entity"] for item in CITY_WARD_SOURCES[1:]] == [
+        f"St. Louis City Ward {n}" for n in range(1, 15)
+    ]
+    aldermen = map_org("St. Louis City Board of Aldermen", category="county_board", county_name="St. Louis City, MO")
+    assert aldermen["scope"] == "county"
+    assert aldermen["county"] == "st-louis-city"
+    assert ORG_INDEX["St. Louis City Board of Aldermen"]["county"] == "st-louis-city"
+    assert len(STL_CITY_WARDS) == 14
+    for n in range(1, 15):
+        slug = f"st-louis-city-ward-{n}"
+        label = f"St. Louis City Ward {n}"
+        assert MUNICIPALITIES[slug] == label
+        assert MUNICIPALITY_ORGS[label] == slug
+        meta = map_org(label, category="city_council", county_name="St. Louis City, MO")
+        assert meta["scope"] == "city_council"
+        assert meta["municipality"] == slug
+        assert meta["county"] == "st-louis-city"
+
+    city = client.get("/api/preview?county=st-louis-city&ssd=0&metro=0").get_json()
+    assert city["count"] >= 15
+    assert all(event["county"] == "st-louis-city" and event["scope"] == "county" for event in city["events"])
+    assert any(event["org"] == "St. Louis City Board of Aldermen" for event in city["events"])
+
+    county_feed = client.get("/feeds/county/st-louis-city.ics")
+    assert county_feed.status_code == 200
+    county_body = county_feed.get_data(as_text=True)
+    assert county_body.count("BEGIN:VEVENT") == 15
+    assert "St. Louis City Board of Aldermen" in county_body
+    assert "Full Board of Aldermen Meeting" in county_body
+
+    metro = client.get("/feeds/metro.ics").get_data(as_text=True)
+    assert "City of St. Louis Monthly Meeting" in metro
+    assert "20270401T190000" in metro
+    assert "3710 Hampton Avenue" in metro
+
+    feeds = client.get("/feeds")
+    assert feeds.status_code == 200
+    assert b"/feeds/county/st-louis-city.ics" in feeds.data
+    for n in range(1, 15):
+        slug = f"st-louis-city-ward-{n}"
+        ward_feed = client.get(f"/feeds/muni/{slug}.ics")
+        assert ward_feed.status_code == 200
+        assert ward_feed.get_data(as_text=True).count("BEGIN:VEVENT") == 0
+        assert f"/feeds/muni/{slug}.ics".encode() in feeds.data
+        preview = client.get(f"/api/preview?muni={slug}&ssd=0&metro=0").get_json()
+        assert preview["count"] == 0
+
+    ward_one = client.get("/api/places?q=Ward 1").get_json()["results"]
+    assert ward_one[0]["county"] == "st-louis-city"
+    assert ward_one[0]["municipalities"] == ["st-louis-city-ward-1"]
+    ward_ten = client.get("/api/places?q=Ward 10").get_json()["results"]
+    assert ward_ten[0]["municipalities"] == ["st-louis-city-ward-10"]
+    holly = client.get("/api/places?q=Holly Hills").get_json()["results"]
+    assert "st-louis-city-ward-1" in holly[0]["municipalities"]
 
 
 def test_kirkwood_filter_and_preview(client):
@@ -421,6 +488,9 @@ def test_places_quick_picker(client):
     assert any(item["county"] == "lincoln-county" and "troy-mo" in item["municipalities"] for item in troy_mo)
     hardin = client.get("/api/places?q=Hardin").get_json()["results"]
     assert any(item["county"] == "calhoun-county" for item in hardin)
+    ward = client.get("/api/places?q=Ward 7").get_json()["results"]
+    assert ward[0]["county"] == "st-louis-city"
+    assert "st-louis-city-ward-7" in ward[0]["municipalities"]
 
 
 def test_fresh_data_dir_seeds_database(tmp_path, monkeypatch):

@@ -121,37 +121,51 @@ PLACES: list[dict] = [
     {"name": "West Alton", "kind": "municipality", "county": "st-charles-county", "districts": [], "other_districts": ["Orchard Farm"], "zips": ["63386"]},
     {"name": "Wentzville", "kind": "municipality", "county": "st-charles-county", "districts": ["wentzville"], "zips": ["63385"]},
     # St. Louis City
-    {"name": "St. Louis City", "kind": "municipality", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63101", "63102", "63103", "63104", "63106", "63107", "63108", "63109", "63110", "63111", "63112", "63113", "63115", "63116", "63118", "63139", "63147"], "note": "St. Louis Public Schools meetings are not in the current listings."},
-    {"name": "Downtown St. Louis", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63101", "63102", "63103"]},
-    {"name": "Soulard", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63104"]},
-    {"name": "Lafayette Square", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63104"]},
-    {"name": "Central West End", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63108"]},
-    {"name": "The Hill", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63110"]},
-    {"name": "Tower Grove", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63110", "63116"]},
-    {"name": "Dutchtown", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63111", "63118"]},
-    {"name": "Bevo Mill", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63116"]},
-    {"name": "Holly Hills", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63111"]},
-    {"name": "Carondelet", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63111"]},
+    {"name": "St. Louis City", "kind": "municipality", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63101", "63102", "63103", "63104", "63106", "63107", "63108", "63109", "63110", "63111", "63112", "63113", "63115", "63116", "63118", "63139", "63147"], "note": "St. Louis Public Schools meetings are not in the current listings. Board of Aldermen meetings are included with St. Louis City government."},
+    {"name": "Downtown St. Louis", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-8", "st-louis-city-ward-14"], "zips": ["63101", "63102", "63103"]},
+    {"name": "Soulard", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-8"], "zips": ["63104"]},
+    {"name": "Lafayette Square", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-8"], "zips": ["63104"]},
+    {"name": "Central West End", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-9"], "zips": ["63108"]},
+    {"name": "The Hill", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-5"], "zips": ["63110"]},
+    {"name": "Tower Grove", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-6", "st-louis-city-ward-7"], "zips": ["63110", "63116"]},
+    {"name": "Dutchtown", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-3", "st-louis-city-ward-6"], "zips": ["63111", "63118"]},
+    {"name": "Bevo Mill", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-1", "st-louis-city-ward-2"], "zips": ["63116"]},
+    {"name": "Holly Hills", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-1"], "zips": ["63111"]},
+    {"name": "Carondelet", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-1", "st-louis-city-ward-3", "st-louis-city-ward-8"], "zips": ["63111"]},
     {"name": "Cherokee Street", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63118"]},
-    {"name": "Shaw", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63110"]},
-    {"name": "Forest Park Southeast", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63110"]},
+    {"name": "Shaw", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-6"], "zips": ["63110"]},
+    {"name": "Forest Park Southeast", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-9"], "zips": ["63110"]},
     {"name": "The Grove", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63110"]},
-    {"name": "Midtown", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63108"]},
-    {"name": "Grand Center", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63103", "63108"]},
-    {"name": "Old North", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63107"]},
-    {"name": "Hyde Park", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63107"]},
-    {"name": "College Hill", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63107"]},
-    {"name": "Walnut Park", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63120"]},
+    {"name": "Midtown", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-11"], "zips": ["63108"]},
+    {"name": "Grand Center", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-11"], "zips": ["63103", "63108"]},
+    {"name": "Old North", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-14"], "zips": ["63107"]},
+    {"name": "Hyde Park", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-14"], "zips": ["63107"]},
+    {"name": "College Hill", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-14"], "zips": ["63107"]},
+    {"name": "Walnut Park", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-13"], "zips": ["63120"]},
     {"name": "North City", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63106", "63107", "63113", "63115", "63120", "63147"]},
     {"name": "South City", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63104", "63109", "63111", "63116", "63118", "63139"]},
     {"name": "Dogtown", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63139"]},
-    {"name": "Hi-Pointe", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63139"]},
-    {"name": "Southampton", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63109"]},
-    {"name": "St. Louis Hills", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63109"]},
-    {"name": "Princeton Heights", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63109"]},
-    {"name": "Boulevard Heights", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63109"]},
-    {"name": "Lindenwood Park", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63109"]},
-    {"name": "Northampton", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "zips": ["63109"]},
+    {"name": "Hi-Pointe", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-4"], "zips": ["63139"]},
+    {"name": "Southampton", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-5"], "zips": ["63109"]},
+    {"name": "St. Louis Hills", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-2"], "zips": ["63109"]},
+    {"name": "Princeton Heights", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-2", "st-louis-city-ward-5"], "zips": ["63109"]},
+    {"name": "Boulevard Heights", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-1", "st-louis-city-ward-2"], "zips": ["63109"]},
+    {"name": "Lindenwood Park", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-4"], "zips": ["63109"]},
+    {"name": "Northampton", "kind": "neighborhood", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-5"], "zips": ["63109"]},
+    {"name": "St. Louis City Ward 1", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-1"], "zips": [], "note": "Ward 1 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 2", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-2"], "zips": [], "note": "Ward 2 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 3", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-3"], "zips": [], "note": "Ward 3 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 4", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-4"], "zips": [], "note": "Ward 4 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 5", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-5"], "zips": [], "note": "Ward 5 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 6", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-6"], "zips": [], "note": "Ward 6 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 7", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-7"], "zips": [], "note": "Ward 7 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 8", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-8"], "zips": [], "note": "Ward 8 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 9", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-9"], "zips": [], "note": "Ward 9 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 10", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-10"], "zips": [], "note": "Ward 10 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 11", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-11"], "zips": [], "note": "Ward 11 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 12", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-12"], "zips": [], "note": "Ward 12 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 13", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-13"], "zips": [], "note": "Ward 13 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
+    {"name": "St. Louis City Ward 14", "kind": "ward", "county": "st-louis-city", "districts": [], "other_districts": ["St. Louis Public Schools"], "municipalities": ["st-louis-city-ward-14"], "zips": [], "note": "Ward 14 residents can follow Board of Aldermen meetings with St. Louis City government. No ward-specific meetings are posted yet."},
     # Jefferson County, MO
     {"name": "Arnold", "kind": "municipality", "county": "jefferson-county", "districts": ["fox-c-6"], "municipalities": ["arnold"], "zips": ["63010"]},
     {"name": "Festus", "kind": "municipality", "county": "jefferson-county", "districts": ["festus-r-vi"], "municipalities": ["festus"], "zips": ["63028"]},
@@ -266,6 +280,18 @@ PLACES: list[dict] = [
 ]
 
 
+def _query_in_name(query: str, name: str) -> bool:
+    start = 0
+    while True:
+        idx = name.find(query, start)
+        if idx < 0:
+            return False
+        after = idx + len(query)
+        if not (query[-1].isdigit() and after < len(name) and name[after].isdigit()):
+            return True
+        start = idx + 1
+
+
 def search_places(query: str, limit: int = 16) -> list[dict]:
     q = (query or "").strip().lower()
     if not q:
@@ -279,8 +305,8 @@ def search_places(query: str, limit: int = 16) -> list[dict]:
         if digits and len(digits) >= 3:
             if any(z.startswith(digits) for z in zips):
                 score = 0 if any(z == digits for z in zips) else 1
-        if q in name:
-            name_score = 0 if name.startswith(q) else 2
+        if _query_in_name(q, name):
+            name_score = 0 if name.startswith(q) or name.endswith(q) else 2
             score = name_score if score is None else min(score, name_score)
         if score is not None:
             scored.append((score, place))

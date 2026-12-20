@@ -32,14 +32,14 @@ Database location, in priority order:
 - Health check path: `/health`
 - Optional env vars: `ADMIN_API_KEY` (needed only for `/api/events/sync` and `/api/subscribers`), `DB_PATH` or `DATA_DIR` if a persistent disk is attached
 
-On the free Render plan the filesystem is ephemeral, so the app reseeds the 451 events on each fresh boot. Attach a disk and set `DATA_DIR` if subscriber records need to survive deploys.
+On the free Render plan the filesystem is ephemeral, so the app reseeds the 467 events on each fresh boot. Attach a disk and set `DATA_DIR` if subscriber records need to survive deploys.
 
 ## Public routes
 
 | Route | Purpose |
 | --- | --- |
 | `GET /` | Area picker, event preview, calendar subscribe buttons, optional email digest signup |
-| `GET /feeds` | Direct `.ics` links for every county, school district, city council, metro, and all-events feed |
+| `GET /feeds` | Direct `.ics` links for every county, school district, city council, St. Louis City ward, metro, and all-events feed |
 | `GET /cal.ics?county=&sd=&muni=&ssd=&metro=` | Anonymous personalized calendar |
 | `GET /cal/<token>.ics` | Saved subscriber calendar |
 | `GET /manage/<token>` | Update a subscriber's areas |
@@ -48,7 +48,7 @@ On the free Render plan the filesystem is ephemeral, so the app reseeds the 451 
 | `GET /feeds/metro.ics` | Metro-wide civic events |
 | `GET /feeds/county/<slug>.ics` | County government meetings |
 | `GET /feeds/sd/<slug>.ics` | One school district, including `ssd` |
-| `GET /feeds/muni/<slug>.ics` | One municipality or city council |
+| `GET /feeds/muni/<slug>.ics` | One municipality, city council, or St. Louis City ward |
 
 ## Admin API
 

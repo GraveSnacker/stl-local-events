@@ -19,9 +19,9 @@
   <form id="prefs-form" class="panel" novalidate>
     <fieldset>
       <legend>Municipality or ZIP quick-picker</legend>
-      <p class="hint">Search a city, neighborhood, or ZIP to fill in the likely county, school district, and city council. You can still change any box afterward.</p>
+      <p class="hint">Search a city, neighborhood, St. Louis City ward, or ZIP to fill in the likely county, school district, and city council. You can still change any box afterward.</p>
       <label class="sr-only" for="place-search">Search municipality or ZIP</label>
-      <input id="place-search" type="search" inputmode="search" autocomplete="postal-code" placeholder="Try Kirkwood, Washington MO, 62231, or Carlyle">
+      <input id="place-search" type="search" inputmode="search" autocomplete="postal-code" placeholder="Try Kirkwood, Ward 1, Washington MO, 62231, or Carlyle">
       <ul id="place-results" class="place-results" hidden></ul>
       <p id="place-note" class="hint" hidden></p>
     </fieldset>
@@ -74,9 +74,9 @@
 
     <fieldset>
       <legend>Municipality / city council</legend>
-      <p class="hint">Add council meetings for the cities and villages you follow.</p>
+      <p class="hint">Add council meetings for the cities and villages you follow, plus St. Louis City wards.</p>
       <label class="sr-only" for="muni-filter">Filter municipalities</label>
-      <input id="muni-filter" class="list-filter" type="search" placeholder="Filter cities, such as Festus or Belleville">
+      <input id="muni-filter" class="list-filter" type="search" placeholder="Filter cities or wards, such as Festus, Belleville, or Ward 1">
       <div id="muni-groups" class="group-stack">
         {% for group in municipality_groups %}
           <details class="area-group" data-group>
