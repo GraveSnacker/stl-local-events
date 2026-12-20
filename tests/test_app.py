@@ -6,14 +6,25 @@ from pathlib import Path
 import pytest
 
 from stl_events.app import create_app
-from stl_events.catalog import COUNTIES, MUNICIPALITIES, SCHOOL_DISTRICTS
+from stl_events.catalog import (
+    COUNTIES,
+    DISTRICT_ORGS,
+    METRO_ORGS,
+    MUNICIPALITIES,
+    MUNICIPALITY_ORGS,
+    ORG_INDEX,
+    SCHOOL_DISTRICTS,
+    load_sources,
+)
 from stl_events.ics import event_uid, render_calendar
 from stl_events.mapping import enrich_event, map_org
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
 SOURCES = json.loads((ROOT / "data" / "new_counties_sources.json").read_text(encoding="utf-8"))
+OUTLYING_SOURCES = json.loads((ROOT / "data" / "outlying_counties_sources.json").read_text(encoding="utf-8"))
 ADMIN_KEY = "test-admin-key"
+EVENT_COUNT = 451
 
 
 @pytest.fixture()
@@ -35,7 +46,7 @@ def client(app):
 def test_seed_maps_all_orgs(client):
     health = client.get("/health").get_json()
     assert health["ok"] is True
-    assert health["events"] == 297
+    assert health["events"] == EVENT_COUNT
     orgs = {event["org"] for event in SEED}
     for event in SEED:
         meta = enrich_event(event)
@@ -62,13 +73,66 @@ def test_new_counties_and_catalog_coverage(client):
         b"No upcoming meetings posted yet",
     ]:
         assert name in home.data
-    assert len(COUNTIES) == 9
+    assert len(COUNTIES) == 15
     source_districts = [item["entity"] for item in SOURCES if item["category"] == "school_district"]
     source_munis = [item["entity"] for item in SOURCES if item["category"] == "city_council"]
     assert len(source_districts) == 42
     assert len(source_munis) == 38
     assert "fox-c-6" in SCHOOL_DISTRICTS
     assert "arnold" in MUNICIPALITIES
+
+
+def test_outlying_counties_and_catalog_coverage(client):
+    home = client.get("/")
+    assert home.status_code == 200
+    for name in [
+        b"Franklin County, MO",
+        b"Lincoln County, MO",
+        b"Warren County, MO",
+        b"Clinton County, IL",
+        b"Bond County, IL",
+        b"Calhoun County, IL",
+        b"Washington, MO",
+        b"Troy, MO",
+        b"Carlyle CUSD 1",
+        b"all 15 St. Louis metro MSA counties",
+        b"No upcoming meetings posted yet",
+    ]:
+        assert name in home.data
+    assert len(COUNTIES) == 15
+    assert len(OUTLYING_SOURCES) == 77
+    assert len(load_sources()) == len(SOURCES) + 77
+    source_districts = [item["entity"] for item in OUTLYING_SOURCES if item["category"] == "school_district"]
+    source_munis = [item["entity"] for item in OUTLYING_SOURCES if item["category"] == "city_council"]
+    source_counties = [item["entity"] for item in OUTLYING_SOURCES if item["category"] == "county_board"]
+    source_gops = [item["entity"] for item in OUTLYING_SOURCES if item["category"] == "conservative_org"]
+    assert len(source_districts) == 33
+    assert len(source_munis) == 32
+    assert len(source_counties) == 6
+    assert len(source_gops) == 6
+    for entity in source_districts:
+        assert entity in DISTRICT_ORGS
+        assert DISTRICT_ORGS[entity] in SCHOOL_DISTRICTS
+    for entity in source_munis:
+        assert entity in MUNICIPALITY_ORGS
+        assert MUNICIPALITY_ORGS[entity] in MUNICIPALITIES
+    for entity in source_counties:
+        assert entity in ORG_INDEX
+        assert ORG_INDEX[entity]["scope"] == "county"
+    for entity in source_gops:
+        assert entity in METRO_ORGS
+        meta = map_org(entity, category="conservative_org")
+        assert meta["scope"] == "metro"
+    assert "washington-mo" in SCHOOL_DISTRICTS
+    assert "troy-mo" in MUNICIPALITIES
+    assert "pacific" in MUNICIPALITIES
+    feeds = client.get("/feeds")
+    assert feeds.status_code == 200
+    assert b"/feeds/county/franklin-county.ics" in feeds.data
+    assert b"/feeds/county/lincoln-county.ics" in feeds.data
+    assert b"/feeds/sd/meramec-valley-r-iii.ics" in feeds.data
+    assert b"/feeds/muni/washington-mo.ics" in feeds.data
+    assert b"/feeds/muni/troy-mo.ics" in feeds.data
 
 
 def test_kirkwood_filter_and_preview(client):
@@ -114,6 +178,43 @@ def test_illinois_and_city_council_filters(client):
     assert b"No upcoming meetings posted yet" in feeds.data
 
 
+def test_outlying_county_and_entity_filters(client):
+    franklin = client.get("/api/preview?county=franklin-county&ssd=0&metro=0").get_json()
+    assert franklin["count"] >= 1
+    assert all(event["county"] == "franklin-county" and event["scope"] == "county" for event in franklin["events"])
+
+    lincoln = client.get("/api/preview?county=lincoln-county&ssd=0&metro=0").get_json()
+    assert lincoln["count"] == 0
+
+    washington = client.get("/api/preview?sd=washington-mo&ssd=0&metro=0").get_json()
+    assert washington["count"] >= 1
+    assert all(event["school_district"] == "washington-mo" for event in washington["events"])
+
+    troy_mo = client.get("/api/preview?muni=troy-mo&ssd=0&metro=0").get_json()
+    assert troy_mo["count"] >= 1
+    assert all(event["municipality"] == "troy-mo" for event in troy_mo["events"])
+    troy_il = client.get("/api/preview?muni=troy&ssd=0&metro=0").get_json()
+    assert troy_il["count"] >= 1
+    assert all(event["municipality"] == "troy" for event in troy_il["events"])
+
+    union = client.get("/api/preview?muni=union-mo&ssd=0&metro=0").get_json()
+    assert union["count"] >= 1
+    assert all(event["municipality"] == "union-mo" for event in union["events"])
+
+    empty_district = client.get("/feeds/sd/union-r-xi.ics")
+    assert empty_district.status_code == 200
+    assert empty_district.get_data(as_text=True).count("BEGIN:VEVENT") == 0
+    empty_muni = client.get("/feeds/muni/hardin.ics")
+    assert empty_muni.status_code == 200
+    calhoun = client.get("/feeds/county/calhoun-county.ics")
+    assert calhoun.status_code == 200
+    assert "Calhoun County Board of Commissioners" in calhoun.get_data(as_text=True)
+    clinton = client.get("/feeds/county/clinton-county.ics").get_data(as_text=True)
+    assert "Clinton County Board" in clinton
+    home = client.get("/?county=warren-county&sd=warren-county-r-iii&muni=warrenton&ssd=0&metro=0")
+    assert home.status_code == 200
+
+
 def test_ssd_and_county_feeds(client):
     county = client.get("/feeds/county/st-louis-county.ics").get_data(as_text=True)
     assert "St. Louis County Council" in county
@@ -124,7 +225,7 @@ def test_ssd_and_county_feeds(client):
     assert "Federalist Society" in metro
     assert "Jefferson County Republican Club" in metro
     all_feed = client.get("/feeds/all.ics").get_data(as_text=True)
-    assert all_feed.count("BEGIN:VEVENT") == 297
+    assert all_feed.count("BEGIN:VEVENT") == EVENT_COUNT
 
 
 def test_default_duration_and_stable_uid():
@@ -215,7 +316,7 @@ def test_subscribe_manage_unsubscribe_persist(client):
     )
     with again.test_client() as client2:
         health = client2.get("/health").get_json()
-        assert health["events"] == 297
+        assert health["events"] == EVENT_COUNT
 
 
 def test_legacy_subscriber_migration(tmp_path, monkeypatch):
@@ -269,7 +370,7 @@ def test_legacy_subscriber_migration(tmp_path, monkeypatch):
     )
     with application.test_client() as client:
         health = client.get("/health").get_json()
-        assert health["events"] == 297
+        assert health["events"] == EVENT_COUNT
         assert health["subscribers"] == 1
         manage = client.get("/manage/legacy-token")
         assert manage.status_code == 200
@@ -297,7 +398,7 @@ def test_admin_auth_and_sync(client):
         headers={"Authorization": f"Bearer {ADMIN_KEY}"},
     )
     assert restored.status_code == 200
-    assert client.get("/health").get_json()["events"] == 297
+    assert client.get("/health").get_json()["events"] == EVENT_COUNT
 
 
 def test_places_quick_picker(client):
@@ -311,6 +412,15 @@ def test_places_quick_picker(client):
     assert any(item["county"] == "monroe-county" for item in waterloo)
     zip_hit = client.get("/api/places?q=63301").get_json()["results"]
     assert any(item["county"] == "st-charles-county" for item in zip_hit)
+    washington = client.get("/api/places?q=Washington, MO").get_json()["results"]
+    assert washington[0]["county"] == "franklin-county"
+    assert "washington-mo" in washington[0]["municipalities"]
+    carlyle = client.get("/api/places?q=62231").get_json()["results"]
+    assert any(item["county"] == "clinton-county" for item in carlyle)
+    troy_mo = client.get("/api/places?q=Troy, MO").get_json()["results"]
+    assert any(item["county"] == "lincoln-county" and "troy-mo" in item["municipalities"] for item in troy_mo)
+    hardin = client.get("/api/places?q=Hardin").get_json()["results"]
+    assert any(item["county"] == "calhoun-county" for item in hardin)
 
 
 def test_fresh_data_dir_seeds_database(tmp_path, monkeypatch):
@@ -325,7 +435,7 @@ def test_fresh_data_dir_seeds_database(tmp_path, monkeypatch):
     with application.test_client() as fresh:
         health = fresh.get("/health")
         assert health.status_code == 200
-        assert health.get_json()["events"] == 297
+        assert health.get_json()["events"] == EVENT_COUNT
         home = fresh.get("/")
         assert home.status_code == 200
 

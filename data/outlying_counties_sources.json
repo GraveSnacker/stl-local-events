@@ -1,0 +1,618 @@
+[
+ {
+  "entity": "Franklin County Commission",
+  "county": "Franklin County, MO",
+  "category": "county_board",
+  "official_url": "https://www.franklinmo.gov/calendar.aspx",
+  "status": "verified",
+  "note": "CivicPlus calendar; Dec 22 commission meeting/hearing/workshop + Board of Zoning Adjustment posted; no 2027 dates or standing schedule published"
+ },
+ {
+  "entity": "Lincoln County Commission",
+  "county": "Lincoln County, MO",
+  "category": "county_board",
+  "official_url": "https://www.lincolncomo.gov/county-commissioners",
+  "status": "no_upcoming_posted",
+  "note": "Site says the Commission holds public meetings on Tuesdays and Thursdays at the courthouse in Troy; no times or dates posted, so no events generated"
+ },
+ {
+  "entity": "Warren County Commission",
+  "county": "Warren County, MO",
+  "category": "county_board",
+  "official_url": "https://warrencountymo.org/agenda/commission-agendas/",
+  "status": "verified",
+  "note": "Agenda page lists Dec 22, Dec 28 and Dec 29, 2026 (no start times)"
+ },
+ {
+  "entity": "Clinton County Board",
+  "county": "Clinton County, IL",
+  "category": "county_board",
+  "official_url": "https://clintonco.illinois.gov/wp-content/uploads/2026-County-Board-Meeting-Dates.pdf",
+  "status": "verified",
+  "note": "Official 2026 schedule PDF: third Monday 7 p.m.; Dec 21 posted, Jan-Apr 2027 generated from that standing rule (flagged confirm)"
+ },
+ {
+  "entity": "Bond County Board",
+  "county": "Bond County, IL",
+  "category": "county_board",
+  "official_url": "https://bondcountyil.gov/wp-content/uploads/COUNTY-BOARD-MEETINGS-SCHEDULE-2026-2027.pdf",
+  "status": "verified",
+  "note": "Official 2026-2027 schedule PDF: last Tuesday monthly 4 p.m., Dec 29 2026 - Apr 27 2027 posted"
+ },
+ {
+  "entity": "Calhoun County Board of Commissioners",
+  "county": "Calhoun County, IL",
+  "category": "county_board",
+  "official_url": "https://www.calhouncountyil.gov/government/county-board/agendas-minutes/",
+  "status": "verified",
+  "note": "Only the Dec 21, 2026 meeting is listed (no time); calendar page is JavaScript-loaded and showed no 2027 entries"
+ },
+ {
+  "entity": "City of Washington (MO)",
+  "county": "Franklin County, MO",
+  "category": "city_council",
+  "official_url": "https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4410/CW/5165106/Newsletter_January_2025_WEB.pdf",
+  "status": "verified",
+  "note": "City newsletter states meetings 1st & 3rd Monday; 7 p.m. at City Hall; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Union (MO)",
+  "county": "Franklin County, MO",
+  "category": "city_council",
+  "official_url": "https://www.unionmissouri.gov/government/boards_and_commissions/",
+  "status": "verified",
+  "note": "Board of Aldermen 2nd Monday 6 p.m. at City Hall; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Pacific",
+  "county": "Franklin County, MO",
+  "category": "city_council",
+  "official_url": "https://pacificmo.gov/166/Board-of-Aldermen",
+  "status": "verified",
+  "note": "1st and 3rd Tuesday 7 p.m.; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Sullivan (MO)",
+  "county": "Franklin County, MO",
+  "category": "city_council",
+  "official_url": "https://sullivan.mo.us/FAQ/",
+  "status": "verified",
+  "note": "City FAQ: 1st and 3rd Tuesday 7 p.m.; standing-schedule dates generated. (cityofsullivan.org is Sullivan, Illinois - not used)"
+ },
+ {
+  "entity": "City of St. Clair (MO)",
+  "county": "Franklin County, MO",
+  "category": "city_council",
+  "official_url": "https://www.stclairmo.us/government/agenda_minutes.php",
+  "status": "no_upcoming_posted",
+  "note": "Agenda page lists only past meetings (agendas show Monday 7 PM regular meetings) but no published standing rule or 2027 dates"
+ },
+ {
+  "entity": "City of New Haven (MO)",
+  "county": "Franklin County, MO",
+  "category": "city_council",
+  "official_url": "https://www.newhavenmo.org/c/-/?p=boardofaldermen.html",
+  "status": "no_upcoming_posted",
+  "note": "City pages conflict (second Monday 7 p.m. at Public Works Building vs first and third Mondays at City Hall); no events generated until confirmed"
+ },
+ {
+  "entity": "City of Troy (MO)",
+  "county": "Lincoln County, MO",
+  "category": "city_council",
+  "official_url": "https://cityoftroymissouri.com/events",
+  "status": "verified",
+  "note": "Third Monday 6:30 p.m., Council Chambers (page content read via search excerpt; direct fetch returns 403); standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Moscow Mills",
+  "county": "Lincoln County, MO",
+  "category": "city_council",
+  "official_url": "https://mo-moscowmills.civicplus.com/166/City-Meetings",
+  "status": "verified",
+  "note": "2nd Monday 6:30 p.m. (holiday: following Tuesday); standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Hawk Point",
+  "county": "Lincoln County, MO",
+  "category": "city_council",
+  "official_url": "https://hawkpointmo.com/city-council",
+  "status": "verified",
+  "note": "First Monday 6 p.m. per city site (page looks dated); standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Elsberry",
+  "county": "Lincoln County, MO",
+  "category": "city_council",
+  "official_url": "https://cityofelsberry.com/meeting-agendas-and-minutes",
+  "status": "no_upcoming_posted",
+  "note": "Only 2026 agendas/minutes posted; no standing schedule or 2027 dates found"
+ },
+ {
+  "entity": "City of Winfield (MO)",
+  "county": "Lincoln County, MO",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable official 2027 schedule found (ecode360/Patch show varying Tuesday/Thursday meetings)"
+ },
+ {
+  "entity": "City of Silex",
+  "county": "Lincoln County, MO",
+  "category": "city_council",
+  "official_url": "https://www.silexmo.org/",
+  "status": "verified",
+  "note": "Dec 21, 2026 meeting (postponed from Dec 14) posted; no other dates"
+ },
+ {
+  "entity": "City of Warrenton",
+  "county": "Warren County, MO",
+  "category": "city_council",
+  "official_url": "https://www.warrenton-mo.org/public-meeting-notices/",
+  "status": "verified",
+  "note": "Board of Aldermen 1st & 3rd Tuesday 6 p.m.; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Wright City",
+  "county": "Warren County, MO",
+  "category": "city_council",
+  "official_url": "https://ecode360.com/34581931",
+  "status": "verified",
+  "note": "City code: 2nd and 4th Thursday 6:30 p.m.; standing-schedule dates generated (wrightcitymo.gov/wrightcity.org return 403 to automated fetch)"
+ },
+ {
+  "entity": "City of Truesdale",
+  "county": "Warren County, MO",
+  "category": "city_council",
+  "official_url": "https://cityoftruesdalemo.org/city-administration",
+  "status": "verified",
+  "note": "2nd and 4th Wednesday 5:30 p.m.; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Marthasville",
+  "county": "Warren County, MO",
+  "category": "city_council",
+  "official_url": "https://marthasvillemo.gov/event/monthly-board-meetings/2027-01-20/",
+  "status": "verified",
+  "note": "Jan 20, Feb 17, Mar 17, Apr 21 2027 posted on city events calendar (7 p.m.)"
+ },
+ {
+  "entity": "City of Carlyle",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "https://carlylelake.com/meetings-notices/",
+  "status": "verified",
+  "note": "2nd & 4th Monday 7 p.m. at Case-Halstead Public Library; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Breese",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "https://breese.org/council-meetings/",
+  "status": "verified",
+  "note": "1st and 3rd Tuesday 7:30 p.m.; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of Trenton (IL)",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "https://trentonil.org/government/",
+  "status": "verified",
+  "note": "2nd and 4th Monday 6 p.m. (holiday: Tuesday); city reschedules meetings often; standing-schedule dates generated"
+ },
+ {
+  "entity": "City of New Baden",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "https://newbadenil.com/agendas-minutes/",
+  "status": "blocked/unavailable",
+  "note": "Agenda page is script-loaded/unreadable; no schedule found"
+ },
+ {
+  "entity": "Village of Germantown (IL)",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "https://germantownil.net/meeting-minutes-agendas/",
+  "status": "no_upcoming_posted",
+  "note": "Only 2026 village board dates posted (3rd Tuesday 7 pm pattern, not stated as a rule)"
+ },
+ {
+  "entity": "Village of Aviston",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "https://avistonil.org/",
+  "status": "blocked/unavailable",
+  "note": "No village board schedule found on the site"
+ },
+ {
+  "entity": "Village of Albers",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "https://albersil.org/village-board-officials/",
+  "status": "no_upcoming_posted",
+  "note": "Last posted agenda Dec 14, 2026; no 2027 dates"
+ },
+ {
+  "entity": "Village of Bartelso",
+  "county": "Clinton County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No readable official village site/schedule found"
+ },
+ {
+  "entity": "City of Greenville (IL)",
+  "county": "Bond County, IL",
+  "category": "city_council",
+  "official_url": "https://www.greenvilleillinois.com/councilmeetings",
+  "status": "verified",
+  "note": "2nd Tuesday 7 p.m. at Municipal Building; standing-schedule dates generated"
+ },
+ {
+  "entity": "Village of Pocahontas",
+  "county": "Bond County, IL",
+  "category": "city_council",
+  "official_url": "https://villageofpocahontas.org/government",
+  "status": "no_upcoming_posted",
+  "note": "Agendas/minutes link only; no schedule found"
+ },
+ {
+  "entity": "Village of Sorento",
+  "county": "Bond County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No official village site found"
+ },
+ {
+  "entity": "Village of Mulberry Grove",
+  "county": "Bond County, IL",
+  "category": "city_council",
+  "official_url": "https://mulberrygroveil.org/government/",
+  "status": "no_upcoming_posted",
+  "note": "Only 2026 board dates posted (Dec 7 last); no 2027 dates"
+ },
+ {
+  "entity": "City of Hardin",
+  "county": "Calhoun County, IL",
+  "category": "city_council",
+  "official_url": "https://hardinil.com/boards-committees/",
+  "status": "blocked/unavailable",
+  "note": "Site blocks automated fetch (403); no schedule read"
+ },
+ {
+  "entity": "Village of Brussels (IL)",
+  "county": "Calhoun County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No official village site found"
+ },
+ {
+  "entity": "Village of Kampsville",
+  "county": "Calhoun County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No official village site found"
+ },
+ {
+  "entity": "Village of Batchtown",
+  "county": "Calhoun County, IL",
+  "category": "city_council",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No official village site found"
+ },
+ {
+  "entity": "Meramec Valley R-III School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=157",
+  "status": "verified",
+  "note": "Simbli lists a Jan 3, 2027 board workshop only"
+ },
+ {
+  "entity": "School District of Washington",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://www.washington.k12.mo.us/49101_3",
+  "status": "verified",
+  "note": "Official 2026-27 board schedule posted"
+ },
+ {
+  "entity": "St. Clair R-XIII School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://docs.google.com/document/d/e/2PACX-1vSV7RzqzbIlUmjtK5tlCoikyZ4C3jmyViy01ef7xTeeGK9uy6_60ozLm9nX4cqAEIzcndKi6AXROiUm/pub",
+  "status": "verified",
+  "note": "2nd Thursday 7 p.m.; Jan-Apr 2027 dates posted"
+ },
+ {
+  "entity": "Union R-XI School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=158",
+  "status": "no_upcoming_posted",
+  "note": "Simbli lists only Dec 16, 2026"
+ },
+ {
+  "entity": "Sullivan C-2 School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://www.sullivaneagles.org/district",
+  "status": "no_upcoming_posted",
+  "note": "No 2027 meeting dates readable on the district site"
+ },
+ {
+  "entity": "New Haven School District (MO)",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "Official district site not located (newhavenschools.org is New Haven, CT)"
+ },
+ {
+  "entity": "Franklin County R-II School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://www.fcr2.org/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found on homepage"
+ },
+ {
+  "entity": "Lonedell R-XIV School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://www.lonedell.org/vnews/display.v/SEC/District%7CBoard%20of%20Education",
+  "status": "no_upcoming_posted",
+  "note": "States 4th Monday 6 p.m., but 2026 actual dates deviate often and no 2027 dates posted; no events generated"
+ },
+ {
+  "entity": "Spring Bluff R-XV School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=160",
+  "status": "no_upcoming_posted",
+  "note": "Simbli lists only Dec 17, 2026"
+ },
+ {
+  "entity": "Strain-Japan R-XVI School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "https://www.strainjapanschool.com/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found on homepage"
+ },
+ {
+  "entity": "Berger R-V School District",
+  "county": "Franklin County, MO",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "Official district site not located"
+ },
+ {
+  "entity": "Silex R-I School District",
+  "county": "Lincoln County, MO",
+  "category": "school_district",
+  "official_url": "https://www.silex.k12.mo.us/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found on the district site"
+ },
+ {
+  "entity": "Elsberry R-II School District",
+  "county": "Lincoln County, MO",
+  "category": "school_district",
+  "official_url": "https://www.elsberryschools.com/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found"
+ },
+ {
+  "entity": "Lincoln County R-III School District",
+  "county": "Lincoln County, MO",
+  "category": "school_district",
+  "official_url": "https://www.troy.k12.mo.us/8885_3",
+  "status": "verified",
+  "note": "Third Tuesday 6 p.m. (April: 2nd Tuesday); Jan-Apr 2027 posted"
+ },
+ {
+  "entity": "Winfield R-IV School District",
+  "county": "Lincoln County, MO",
+  "category": "school_district",
+  "official_url": "https://www.winfield.k12.mo.us/school-board",
+  "status": "no_upcoming_posted",
+  "note": "Board page has no readable 2027 dates (BoardBook portal not readable)"
+ },
+ {
+  "entity": "Warren County R-III School District",
+  "county": "Warren County, MO",
+  "category": "school_district",
+  "official_url": "https://warrencor3.diligent.community/",
+  "status": "verified",
+  "note": "2nd Thursday 7 p.m.; standing-schedule dates generated"
+ },
+ {
+  "entity": "Wright City R-II School District",
+  "county": "Warren County, MO",
+  "category": "school_district",
+  "official_url": "https://www.wrightcity.k12.mo.us/our-district/board-of-education",
+  "status": "verified",
+  "note": "Approved regular meeting dates posted (Feb 23 entry has a weekday/date mismatch and was not added)"
+ },
+ {
+  "entity": "Carlyle CUSD 1",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.carlyle1.org/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule readable"
+ },
+ {
+  "entity": "Wesclin CUSD 3",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.wesclin.org/vnews/display.v/SEC/Board%20of%20Education%7CBoard%20Members",
+  "status": "verified",
+  "note": "3rd Monday 6 p.m.; 2026/2027 dates posted"
+ },
+ {
+  "entity": "Breese ESD 12",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3423/Bsd/23eabfce-b903-42c9-8542-f664f19b3812/BOE_Meeting_Dates_2025-2026.pdf?disposition=inline",
+  "status": "verified",
+  "note": "4th Monday 6 p.m.; Jan-Apr 2027 posted"
+ },
+ {
+  "entity": "St. Rose School District 14-15",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.strosedistrict14-15.com/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found"
+ },
+ {
+  "entity": "Aviston School District 21",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.avistonk-8.org/page/school-board",
+  "status": "no_upcoming_posted",
+  "note": "Board page lists no dates"
+ },
+ {
+  "entity": "Willow Grove School District 46",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.willowgroveschool.com/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found"
+ },
+ {
+  "entity": "Bartelso School District 57",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.bartelsobraves.com/board-of-education.html",
+  "status": "verified",
+  "note": "Official 2026-2027 meeting dates PDF posted (6 pm)"
+ },
+ {
+  "entity": "Germantown School District 60",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.ges60.org/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found"
+ },
+ {
+  "entity": "Damiansville School District 62",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://dville62.com/board",
+  "status": "verified",
+  "note": "Official 2026-2027 regular meeting calendar PDF posted (7 pm)"
+ },
+ {
+  "entity": "Albers School District 63",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "http://www.alberscougars.com/BOE",
+  "status": "verified",
+  "note": "Official 2026-2027 meeting dates PDF (no times for 2027 dates)"
+ },
+ {
+  "entity": "Central Community High School District 71",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "https://www.centralcougars.org/district_information/school_board/meetings",
+  "status": "no_upcoming_posted",
+  "note": "Meetings page lists no readable dates"
+ },
+ {
+  "entity": "North Wamac School District 186",
+  "county": "Clinton County, IL",
+  "category": "school_district",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "Official district site not located"
+ },
+ {
+  "entity": "Mulberry Grove CUSD 1",
+  "county": "Bond County, IL",
+  "category": "school_district",
+  "official_url": "https://www.mgschools.com/page/board-of-education",
+  "status": "no_upcoming_posted",
+  "note": "No board dates found on page"
+ },
+ {
+  "entity": "Bond County CUSD 2",
+  "county": "Bond County, IL",
+  "category": "school_district",
+  "official_url": "https://www.bccu2.org/page/board",
+  "status": "no_upcoming_posted",
+  "note": "No board dates found on page"
+ },
+ {
+  "entity": "Calhoun CUSD 40",
+  "county": "Calhoun County, IL",
+  "category": "school_district",
+  "official_url": "https://www.calhoun40.net/page/meeting-schedule",
+  "status": "no_upcoming_posted",
+  "note": "Meeting schedule page lists no readable 2027 dates"
+ },
+ {
+  "entity": "Brussels CUSD 42",
+  "county": "Calhoun County, IL",
+  "category": "school_district",
+  "official_url": "https://www.brussels42.net/",
+  "status": "no_upcoming_posted",
+  "note": "No board schedule found"
+ },
+ {
+  "entity": "Franklin County Republican Central Committee (FCRCC)",
+  "county": "Franklin County, MO",
+  "category": "conservative_org",
+  "official_url": "https://www.fcrcc.org/calendar",
+  "status": "no_upcoming_posted",
+  "note": "Monthly meetings at First Christian Church, Union (7 p.m.) but only 2026 events posted; no 2027 dates"
+ },
+ {
+  "entity": "Lincoln County Republican Club (MO)",
+  "county": "Lincoln County, MO",
+  "category": "conservative_org",
+  "official_url": "https://missouri.gop/single-event/celebrate-america-250/",
+  "status": "no_upcoming_posted",
+  "note": "Only a June 28, 2026 event listed; no 2027 events found"
+ },
+ {
+  "entity": "Warren County Republican Central Committee (MO)",
+  "county": "Warren County, MO",
+  "category": "conservative_org",
+  "official_url": "",
+  "status": "blocked/unavailable",
+  "note": "No verified Missouri page found (gopwarrencounty.com is Warren County, Ohio)"
+ },
+ {
+  "entity": "Clinton County Republican Central Committee (IL)",
+  "county": "Clinton County, IL",
+  "category": "conservative_org",
+  "official_url": "https://rcca.gop/event/clinton-county-gop-lincoln-day-dinner/",
+  "status": "no_upcoming_posted",
+  "note": "2026 Lincoln Day Dinner (Mar 7, 2026, Albers American Legion) listed; no 2027 events yet"
+ },
+ {
+  "entity": "Bond County Republican Central Committee (IL)",
+  "county": "Bond County, IL",
+  "category": "conservative_org",
+  "official_url": "https://illinois.gop/find-your-local-gop/",
+  "status": "no_upcoming_posted",
+  "note": "Listed on the ILGOP county directory; no 2027 events found"
+ },
+ {
+  "entity": "Republican Committee of Calhoun County (IL)",
+  "county": "Calhoun County, IL",
+  "category": "conservative_org",
+  "official_url": "https://illinois.gop/find-your-local-gop/",
+  "status": "no_upcoming_posted",
+  "note": "Listed on the ILGOP county directory; no 2027 events found"
+ }
+]

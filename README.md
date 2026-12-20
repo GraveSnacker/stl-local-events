@@ -2,7 +2,7 @@
 
 A neutral public directory of St. Louis-area school board meetings, county boards, city councils, and community civic events, with personalized calendar feeds and optional weekly email digest signup.
 
-Covered counties: St. Louis City, St. Louis County, St. Charles County, Jefferson County (MO), Madison County (IL), St. Clair County (IL), Monroe County (IL), Jersey County (IL), and Macoupin County (IL).
+Covered counties: St. Louis City, St. Louis County, St. Charles County, Jefferson County (MO), Franklin County (MO), Lincoln County (MO), Warren County (MO), Madison County (IL), St. Clair County (IL), Monroe County (IL), Jersey County (IL), Macoupin County (IL), Clinton County (IL), Bond County (IL), and Calhoun County (IL) — all 15 St. Louis, MO-IL MSA counties.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ Database location, in priority order:
 - Health check path: `/health`
 - Optional env vars: `ADMIN_API_KEY` (needed only for `/api/events/sync` and `/api/subscribers`), `DB_PATH` or `DATA_DIR` if a persistent disk is attached
 
-On the free Render plan the filesystem is ephemeral, so the app reseeds the 297 events on each fresh boot. Attach a disk and set `DATA_DIR` if subscriber records need to survive deploys.
+On the free Render plan the filesystem is ephemeral, so the app reseeds the 451 events on each fresh boot. Attach a disk and set `DATA_DIR` if subscriber records need to survive deploys.
 
 ## Public routes
 

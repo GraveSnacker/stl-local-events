@@ -15,7 +15,7 @@ from stl_events.mapping import enrich_event
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / "data" / "stl_events.db"
 SEED_PATH = ROOT / "data" / "events.json"
-SEED_VERSION = "2026-12-20-297"
+SEED_VERSION = "2026-12-20-451"
 
 
 def utc_now() -> str:
