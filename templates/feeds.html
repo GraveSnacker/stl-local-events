@@ -6,7 +6,7 @@
   <h1>Browse area feeds</h1>
   <p class="lede">Each feed is a public iCalendar file. Use the same link in Apple Calendar, Google Calendar, or Outlook. Times are published in Central Time. Empty feeds stay available so later weekly updates can fill them in.</p>
   <label class="sr-only" for="feed-filter">Filter feeds</label>
-  <input id="feed-filter" class="list-filter" type="search" placeholder="Filter feeds, such as Franklin, Carlyle, or Washington">
+  <input id="feed-filter" class="list-filter" type="search" placeholder="Filter feeds, such as Franklin, Carlyle, Washington, or Ward 1">
 </section>
 <section class="wrap">
   {% set current_group = namespace(name="") %}
@@ -46,12 +46,23 @@
       }
     });
   });
+  function queryMatches(hay, query) {
+    if (!query) return true;
+    let start = 0;
+    while (true) {
+      const idx = hay.indexOf(query, start);
+      if (idx < 0) return false;
+      const after = idx + query.length;
+      if (!(/\d$/.test(query) && after < hay.length && /\d/.test(hay[after]))) return true;
+      start = idx + 1;
+    }
+  }
   const feedFilter = document.getElementById("feed-filter");
   feedFilter?.addEventListener("input", () => {
     const q = feedFilter.value.trim().toLowerCase();
     document.querySelectorAll(".feed-card").forEach((card) => {
       const hay = (card.dataset.filterText || "").toLowerCase();
-      card.hidden = Boolean(q) && !hay.includes(q);
+      card.hidden = Boolean(q) && !queryMatches(hay, q);
     });
     document.querySelectorAll("[data-feed-group]").forEach((heading) => {
       let node = heading.nextElementSibling;

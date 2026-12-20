@@ -35,6 +35,7 @@ from stl_events.filters import (
 from stl_events.catalog import (
     DISTRICT_COUNTY,
     MUNICIPALITY_COUNTY,
+    STL_CITY_WARDS,
     grouped_counties,
     grouped_districts,
     grouped_municipalities,
@@ -328,18 +329,23 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         for slug, label in MUNICIPALITIES.items():
             count = counts["municipalities"].get(slug, 0)
             county_name = COUNTIES.get(MUNICIPALITY_COUNTY.get(slug, ""), "")
+            is_ward = slug in STL_CITY_WARDS
             feeds.append(
                 {
-                    "group": "City councils",
-                    "name": f"{label} city council",
+                    "group": "St. Louis City wards" if is_ward else "City councils",
+                    "name": label if is_ward else f"{label} city council",
                     "description": (
-                        f"Council and board meetings for {label}."
+                        (
+                            f"Ward meetings for {label}."
+                            if is_ward
+                            else f"Council and board meetings for {label}."
+                        )
                         if count
                         else "No upcoming meetings posted yet. This feed will fill in when dates are published."
                     ),
                     "path": f"/feeds/muni/{slug}.ics",
                     "empty": count == 0,
-                    "search": f"{label} {county_name} {slug}",
+                    "search": f"{label} {county_name} {slug}" + (" ward" if is_ward else ""),
                 }
             )
         base = public_base()
@@ -616,9 +622,15 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
         )
         with get_conn() as conn:
             events = filter_events(db.list_events(conn), selection)
+        label = MUNICIPALITIES[slug]
+        name = (
+            f"STL Local Events — {label}"
+            if slug in STL_CITY_WARDS
+            else f"STL Local Events — {label} city council"
+        )
         return named_feed(
             events,
-            f"STL Local Events — {MUNICIPALITIES[slug]} city council",
+            name,
             f"stl-{slug}.ics",
         )
 

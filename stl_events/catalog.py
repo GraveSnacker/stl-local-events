@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES_PATH = ROOT / "data" / "new_counties_sources.json"
 OUTLYING_SOURCES_PATH = ROOT / "data" / "outlying_counties_sources.json"
+CITY_WARDS_SOURCES_PATH = ROOT / "data" / "stl_city_wards_sources.json"
 
 COUNTIES = {
     "st-louis-city": "St. Louis City",
@@ -47,6 +49,7 @@ COUNTY_STATE = {
 
 COUNTY_NAME_TO_SLUG = {
     "St. Louis City": "st-louis-city",
+    "St. Louis City, MO": "st-louis-city",
     "St. Louis County": "st-louis-county",
     "St. Louis County, MO": "st-louis-county",
     "St. Charles County": "st-charles-county",
@@ -270,7 +273,13 @@ DISTRICT_COUNTY = {
     "brussels-cusd-42": "calhoun-county",
 }
 
+# St. Louis City wards use city-council scope so residents can follow a specific ward.
+STL_CITY_WARDS = {
+    f"st-louis-city-ward-{n}": f"St. Louis City Ward {n}" for n in range(1, 15)
+}
+
 MUNICIPALITIES = {
+    **STL_CITY_WARDS,
     "arnold": "Arnold",
     "festus": "Festus",
     "byrnes-mill": "Byrnes Mill",
@@ -344,6 +353,7 @@ MUNICIPALITIES = {
 }
 
 MUNICIPALITY_COUNTY = {
+    **{slug: "st-louis-city" for slug in STL_CITY_WARDS},
     "arnold": "jefferson-county",
     "festus": "jefferson-county",
     "byrnes-mill": "jefferson-county",
@@ -418,6 +428,12 @@ MUNICIPALITY_COUNTY = {
 
 # Event org names and source-list entity names.
 ORG_INDEX: dict[str, dict[str, str | None]] = {
+    "St. Louis City Board of Aldermen": {
+        "scope": "county",
+        "school_district": None,
+        "municipality": None,
+        "county": "st-louis-city",
+    },
     "St. Louis County Council": {
         "scope": "county",
         "school_district": None,
@@ -629,6 +645,8 @@ DISTRICT_ORGS = {
 }
 
 MUNICIPALITY_ORGS = {
+    **{label: slug for slug, label in STL_CITY_WARDS.items()},
+    **{f"Ward {n}": f"st-louis-city-ward-{n}" for n in range(1, 15)},
     "City of Arnold": "arnold",
     "City of Festus": "festus",
     "City of Byrnes Mill": "byrnes-mill",
@@ -796,6 +814,13 @@ def map_org(org: str, category: str | None = None, county_name: str | None = Non
         return dict(ORG_INDEX["St. Louis County Council"])
     if "st. charles county council" in lowered or "st charles county council" in lowered:
         return dict(ORG_INDEX["St. Charles County Council"])
+    if "board of aldermen" in lowered:
+        return dict(ORG_INDEX["St. Louis City Board of Aldermen"])
+    ward_match = re.search(r"(?:st\.?\s*louis city\s+)?ward\s+(\d{1,2})\b", lowered)
+    if ward_match:
+        ward_slug = f"st-louis-city-ward-{int(ward_match.group(1))}"
+        if ward_slug in STL_CITY_WARDS:
+            return _municipality_meta(ward_slug)
 
     county = county_slug_from_name(county_name)
     if category == "county_board" and county:
@@ -834,7 +859,7 @@ def map_org(org: str, category: str | None = None, county_name: str | None = Non
 
 def load_sources() -> list[dict]:
     items: list[dict] = []
-    for path in (SOURCES_PATH, OUTLYING_SOURCES_PATH):
+    for path in (SOURCES_PATH, OUTLYING_SOURCES_PATH, CITY_WARDS_SOURCES_PATH):
         if path.exists():
             items.extend(json.loads(path.read_text(encoding="utf-8")))
     return items
